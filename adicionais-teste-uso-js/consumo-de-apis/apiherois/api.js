@@ -76,7 +76,7 @@ async function buscarHerois () {
              foto.src = procurarHeroi.images.md;
              divSegunda.appendChild(foto);
  
-             const detalhes = document.createElement("p");
+             const detalhes = document.createElement("div");
              detalhes.innerHTML =
               `<div id="segunda">
                   <div id="cont1">

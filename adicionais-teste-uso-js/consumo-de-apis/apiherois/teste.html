@@ -1,20 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>teeste api</title>
+    <title>Hero Database</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="telas.css">
-</head>
-<body>
-    <div id="principal">
-        <input type="text" name="" placeholder="Digite o nome do herói:"   id="cxtexto" oninput=mostrarSugestoes()>
-        <button onclick=procurarHeroi()>Pesquisar</button>
-        <div id="sugestao"></div>
-        <div id="resultado"></div>
-    </div>
-</body>
-<script src="api.js"></script>
-</html>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main id="principal">
+
+        <header class="cabecalho">
+            <span class="etiqueta">HERO DATABASE • CHARACTER ARCHIVE</span>
+
+            <h1>Explore o universo dos heróis.</h1>
+
+            <p>
+                Descubra personagens, conheça suas histórias
+                e explore suas habilidades.
+            </p>
+        </header>
+
+        <section class="pesquisa">
+
+            <label for="cxtexto">ENCONTRE SEU PERSONAGEM</label>
+
+            <div class="campo-pesquisa">
+                <input
+                    type="text"
+                    id="cxtexto"
+                    placeholder="Digite o nome do herói..."
+                    oninput="mostrarSugestoes()"
+                    autocomplete="off"
+                >
+
+                <button onclick="procurarHeroi()">
+                    Pesquisar <span>↗</span>
+                </button>
+            </div>
+
+            <div id="sugestao"></div>
+
+        </section>
+
+        <section id="resultado"></section>
+
+        <footer>
+            <span>HERO DATABASE</span>
+            <span>EXPLORE • DISCOVER • HEROES</span>
+        </footer>
+
+    </main>
+
+    <script src="api.js"></script>
+
+</body>
+</html>
