@@ -1,37 +1,70 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relógio</title>
+
+    <title>Relógio Digital</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="imagens/favicon-16x16.png" type="image/x-icon">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body >
+
+<body>
+
     <main>
-        <div id="principal">
-            <div>
-                <div>
-                    <p id="d1">00
-                    </p>
-                    <p class="detalhes">horas</p>
+
+        <section id="principal">
+
+            <header class="cabecalho">
+                <span>TIME • DIGITAL CLOCK</span>
+                <h1>Seu tempo, agora.</h1>
+                <p>Um instante de cada vez.</p>
+            </header>
+
+            <div class="relogio">
+
+                <div class="unidade">
+                    <p id="d1">00</p>
+                    <span class="detalhes">HORAS</span>
                 </div>
-                <div>
+
+                <div class="separador">:</div>
+
+                <div class="unidade">
                     <p id="d2">00</p>
-                    <p class="detalhes">minutos</p>
+                    <span class="detalhes">MINUTOS</span>
                 </div>
-                <div>
+
+                <div class="separador">:</div>
+
+                <div class="unidade">
                     <p id="d3">00</p>
-                    <p class="detalhes">segundos</p>
+                    <span class="detalhes">SEGUNDOS</span>
                 </div>
-            </div>
-            <div id="data">
 
             </div>
 
-        </div>
+            <div class="data-container">
+                <span>DATA ATUAL</span>
+                <p id="data"></p>
+            </div>
+
+            <footer>
+                <span>DESIGN • TIME • EXPERIENCE</span>
+            </footer>
+
+        </section>
+
     </main>
+
     <script src="js.js"></script>
+
 </body>
 </html>
