@@ -9,7 +9,7 @@ let tentativas = 0;
 let historico = [];
 
 const numeroAleatorio = () => {
-    numeroGerado = Math.floor(Math.random() * 100) + 1;
+    numeroGerado = Math.floor(Math.random() * 500) + 1;
     console.log(numeroGerado);
 }
 

@@ -1,25 +1,39 @@
+
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
 * {
-    padding: 0px;
-    margin: 0px;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+/* ===== FUNDO ===== */
+
 body {
-    height: 100vh;
-    margin: 0;
-    background: linear-gradient(90deg,
-            #0d1b3a,
-            #1a2a5a,
-            #254caa,
-            #3b60d9);
-    background-size: 300% 100%;
-    animation: brilho 8s linear infinite alternate;
-    font-family:
-        monospace;
-    color: white;
+    min-height: 100vh;
+    min-height: 100svh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #0d1b3a,
+        #1a2a5a,
+        #254caa,
+        #3b60d9
+    );
+
+    background-size: 300% 100%;
+    animation: brilho 8s linear infinite alternate;
+
+    font-family: 'Manrope', sans-serif;
+    color: white;
 }
 
 @keyframes brilho {
@@ -36,74 +50,254 @@ body {
     }
 }
 
+/* ===== CARD DO JOGO ===== */
+
 main {
-    width: 60vw;
-    height: 54vh;
-    background-color: aliceblue;
-    border-radius: 8px;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.342);
+    width: min(440px, 100%);
+    padding: 30px;
+
     display: flex;
-    flex-flow: column nowrap;
-    justify-content: baseline;
+    flex-direction: column;
     align-items: center;
+
+    background: rgba(218, 227, 245, 0.88);
+
+    border: 1px solid rgba(235, 242, 255, 0.85);
+    border-radius: 18px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 15px 40px rgba(5, 15, 40, 0.3),
+        0 0 20px rgba(180, 210, 255, 0.18);
 }
+
+/* ===== DETALHE SUPERIOR ===== */
+
+main::before {
+    content: "";
+
+    width: 55%;
+    height: 2px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e4edff,
+        transparent
+    );
+
+    box-shadow: 0 0 8px rgba(180, 215, 255, 0.5);
+}
+
+/* ===== TÍTULO ===== */
 
 h1 {
-    color: #0d1b3a;
+    color: #172e61;
+
+    font-family: 'Sora', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+
     text-align: center;
-    text-shadow: 2px 2px 4px #0d1b3a75;
-    margin: 10px 2px;
-    font-size: 2.4rem;
-    background: linear-gradient(90deg, #2a57aa, #386fce,#5299c9);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
 
+    margin-bottom: 25px;
 }
 
-select{
-    width: 80%;
-    border-radius: 4px;
-    box-shadow: 1px 1px 4px #0d1b3a44;
-    margin: 0px 2px 1px 3px;
-    padding: 5px;
-    background-color: #5299c9;
-    color: whitesmoke;
+/* ===== CATEGORIA ===== */
+
+#categoria {
+    width: 100%;
+    padding: 8px 13px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #203d76;
+
+    border: 1px solid rgba(65, 105, 180, 0.4);
+    border-radius: 8px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.3s ease;
 }
 
-input {
-    width: 80%;
-    border-radius: 4px;
-    box-shadow: 1px 1px 4px #0d1b3a44;
-    margin: 2px 2px 5px 3px;
-    padding: 4px;
+#categoria:focus {
+    border-color: #416bd0;
+
+    box-shadow:
+        0 0 0 3px rgba(65, 107, 208, 0.12),
+        0 0 12px rgba(65, 107, 208, 0.2);
 }
 
-p {
-    color: #091735;
-    font-size: 1.2em;
-    padding: 10px;
+/* ===== PALAVRA ===== */
+
+#palavra {
+    width: 100%;
+    min-height: 40px;
+
+    margin: 20px 0;
+    padding: 12px 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(76, 112, 190, 0.12);
+
+    border: 1px solid rgba(76, 112, 190, 0.22);
+    border-radius: 8px;
+
+    color: #203d76;
+
+    font-family: 'Sora', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+
+    text-align: center;
+    letter-spacing: 5px;
+
+    overflow-wrap: anywhere;
 }
 
-#historico{
-   max-width: 85%;
-   padding: 6px;
-   word-wrap: break-word;
-   white-space:break-spaces;
+/* ===== INPUT ===== */
+
+#letra {
+    width: 100%;
+    padding: 9px 13px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #172e61;
+
+    border: 1px solid rgba(65, 105, 180, 0.4);
+    border-radius: 8px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#letra:focus {
+    border-color: #416bd0;
+
+    box-shadow:
+        0 0 0 3px rgba(65, 107, 208, 0.12),
+        0 0 12px rgba(65, 107, 208, 0.2);
+}
+
+/* ===== HISTÓRICO ===== */
+
+#historico {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 15px;
+    padding: 8px;
+
+    background: rgba(76, 112, 190, 0.12);
+
+    border: 1px solid rgba(76, 112, 190, 0.18);
+    border-radius: 8px;
+
+    color: #344d79;
+
+    font-size: 0.85rem;
+    line-height: 1.7;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+    white-space: break-spaces;
+}
+
+/* ===== BOTÕES ===== */
+
+#buttons {
+    width: 100%;
+
+    display: flex;
+    gap: 12px;
+
+    margin-top: 18px;
 }
 
 button {
-    width: 80%;
-    border-radius: 4px;
-    box-shadow: 1px 1px 4px #0d1b3a44;
-    margin: 4px 2px 2px 3px;
-    padding: 8px;
-    background-color: #1a2a5a;
-    color: whitesmoke;
-    font-size: 0.86em;
-    font-family: 'Courier New', Courier, monospace;
-    text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.322);
+    flex: 1;
+    padding: 11px 8px;
+
+    background: linear-gradient(110deg, #3159ad, #527bd4);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(35, 70, 145, 0.2);
+
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-h2 {
-    color: #0d1b3a;
+button:hover {
+    background: linear-gradient(110deg, #264b9c, #4169c5);
+
+    box-shadow: 0 5px 16px rgba(35, 70, 145, 0.3);
+
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    #palavra {
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+    }
+
+    #buttons {
+        gap: 9px;
+    }
+
+    button {
+        font-size: 0.82rem;
+    }
+}
+
+/* ===== ACESSIBILIDADE ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body {
+        animation: none;
+    }
+
+    #categoria,
+    #letra,
+    button {
+        transition: none;
+    }
 }

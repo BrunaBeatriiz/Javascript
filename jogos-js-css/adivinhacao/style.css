@@ -1,26 +1,26 @@
-*{
-    padding: 0px;
-    margin: 0px;
+
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
-/* 
-body {
-    height: 100vh;
-    margin: 0;
-    background: linear-gradient(
-        to , 
-        #0d1b3a,
-        #1a2a5a,
-        #254caa,  
-        #3b60d9
-    );
-    font-family: Arial, sans-serif;
-    color: white;
-} */
+
+/* ===== FUNDO ===== */
 
 body {
-    height: 100vh;
-    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
     background: linear-gradient(
         90deg,
         #0d1b3a,
@@ -28,84 +28,229 @@ body {
         #254caa,
         #3b60d9
     );
+
     background-size: 300% 100%;
     animation: brilho 8s linear infinite alternate;
-    font-family:
-    monospace;
+
+    font-family: 'Manrope', sans-serif;
     color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 @keyframes brilho {
     0% {
         background-position: 0% 0;
     }
+
     50% {
         background-position: 100% 0;
     }
+
     100% {
         background-position: 0% 0;
     }
 }
 
-main{
-    width: 50vw;
-    height: 50vh;
-    background-color: aliceblue;
-    border-radius: 8px;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.342);
+/* ===== CAIXA DO JOGO ===== */
+
+main {
+    width: min(390px, 100%);
+    padding: 30px;
+
     display: flex;
-    flex-flow: column nowrap;
-    justify-content: baseline;
+    flex-direction: column;
     align-items: center;
+
+    background: rgba(218, 227, 245, 0.88);
+
+    border: 1px solid rgba(235, 242, 255, 0.85);
+    border-radius: 18px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 15px 40px rgba(5, 15, 40, 0.3),
+        0 0 20px rgba(180, 210, 255, 0.18);
 }
 
-h1{
-    color: #0d1b3a;
+/* ===== DETALHE SUPERIOR ===== */
+
+main::before {
+    content: "";
+
+    width: 55%;
+    height: 2px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e4edffab,
+        transparent
+    );
+
+    box-shadow: 0 0 8px rgba(180, 215, 255, 0.5);
+}
+
+/* ===== TÍTULO ===== */
+
+h1 {
+    color: #172e61;
+
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+
     text-align: center;
-    text-shadow: 1px 1px 4px #0d1b3a49;
-    margin: 10px 2px;
-    margin-top: 25px;
+
+    margin-bottom: 25px;
+    letter-spacing: -0.8px;
+
+    text-shadow: 1px 2px 5px rgba(20, 38, 79, 0.12);
 }
 
-input{
-    width: 80%;
-    border-radius: 4px;
-    box-shadow: 1px 1px 4px #0d1b3a44;
-    margin: 8px 2px 5px 3px;
-    padding: 4px;
+/* ===== INPUT ===== */
+
+#palpite {
+    width: 100%;
+    padding: 11px 13px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #172e61;
+
+    border: 1px solid rgba(65, 105, 180, 0.4);
+    border-radius: 8px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+
+    outline: none;
+    transition: 0.3s ease;
 }
 
-p{
-    color: #0d1b3a;
+#palpite:focus {
+    border-color: #416bd0;
+
+    box-shadow:
+        0 0 0 3px rgba(65, 107, 208, 0.12),
+        0 0 12px rgba(65, 107, 208, 0.2);
 }
 
-button{
-    width: 80%;
-    border-radius: 4px;
-    box-shadow: 1px 1px 4px #0d1b3a44;
-    margin: 15px 2px 28px 3px;
-    padding: 8px;
-    background-color: #1a2a5a;
-    color: whitesmoke;
-    font-size: 0.86em;
-    font-family: 'Courier New', Courier, monospace;
-    text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.322);
+/* ===== BOTÃO ===== */
+
+#button {
+    width: 100%;
+    padding: 11px;
+
+    margin: 15px 0;
+
+    background: linear-gradient(110deg, #3159ad, #527bd4);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(35, 70, 145, 0.2);
+
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-h2{
-    color: #0d1b3a;
+#button:hover {
+    background: linear-gradient(110deg, #264b9c, #4169c5);
+
+    box-shadow: 0 5px 16px rgba(35, 70, 145, 0.3);
+
+    transform: translateY(-2px);
 }
 
+#button:active {
+    transform: translateY(0);
+}
 
+/* ===== MENSAGEM ===== */
 
+#resultado {
+    width: 100%;
+    max-width: 100%;
 
+    margin-top: 18px;
+    padding: 12px;
 
+    background: rgba(76, 112, 190, 0.12);
 
+    border: 1px solid rgba(76, 112, 190, 0.22);
+    border-radius: 8px;
 
+    color: #203d76;
 
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.7;
 
+    text-align: center;
+    overflow-wrap: anywhere;
+}
 
+/* ===== TENTATIVAS ===== */
 
+#h2Tentativas {
+    max-width: 100%;
+
+    margin: 8px 0;
+
+    color: #244987;
+
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ===== HISTÓRICO ===== */
+
+#historico {
+    max-width: 100%;
+
+    margin-top: 8px;
+
+    color: #344d79;
+
+    font-size: 0.85rem;
+    line-height: 1.7;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 480px) {
+    main {
+        padding: 23px 20px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== ACESSIBILIDADE ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
+    #palpite,
+    #button {
+        transition: none;
+    }
+}
