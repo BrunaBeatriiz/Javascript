@@ -62,11 +62,15 @@ function inserir(){
 
     }
 
+    num.value = "";
+    num.focus();
+
+   
     
 }
 
 function verificar(n){
-    if(num.value.length == 0){
+    if(array.length == 0){
         resultado.innerHTML = `[ERRO], por favor digite um número para análise.`;
     }else{
         for (i = 0; i <= array.length; i++){
